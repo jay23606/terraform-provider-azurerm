@@ -45,12 +45,12 @@ func SetIDAndIdentityWithTypeCallback(client any, id resourceids.ResourceId, d *
 }
 
 func SetIDAndCompositeIdentityCallback(client any, id resourceids.ResourceId, d *pluginsdk.ResourceData, firstName, secondName string) func() error {
-	c, ok := client.(*clients.Client)
+	c, ok := client.(features.Provider)
 	if !ok {
 		panic(fmt.Sprintf("internal-error: expected `*clients.Client` but got %T", client))
 	}
 
-	if c.Features.PersistIDOnCreateBeforePollingForCompletion {
+	if c.UserFeatures().PersistIDOnCreateBeforePollingForCompletion {
 		return func() error {
 			d.SetId(id.ID())
 			return pluginsdk.SetCompositeResourceIdentityData(d, id, firstName, secondName)

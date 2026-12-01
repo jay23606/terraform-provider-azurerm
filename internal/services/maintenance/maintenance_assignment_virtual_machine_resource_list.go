@@ -20,6 +20,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
 	"github.com/hashicorp/terraform-provider-azurerm/internal/sdk"
+	maintenance "github.com/hashicorp/terraform-provider-azurerm/internal/services/maintenance/client"
 	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
 )
 
@@ -63,7 +64,7 @@ func (MaintenanceAssignmentVirtualMachineListResource) ListResourceConfigSchema(
 }
 
 func (MaintenanceAssignmentVirtualMachineListResource) List(ctx context.Context, request list.ListRequest, stream *list.ListResultsStream, metadata sdk.ResourceMetadata) {
-	client := metadata.Client.Maintenance.ConfigurationAssignmentsClient
+	client := maintenance.From(metadata).ConfigurationAssignmentsClient
 
 	var data MaintenanceAssignmentVirtualMachineListModel
 	diags := request.Config.Get(ctx, &data)
